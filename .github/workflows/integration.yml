@@ -19,7 +19,7 @@ jobs:
       vulnerability-alerts: read
       security-events: read
     steps:
-      - uses: luisdza/recheck-ignores@0e357aa8992a2e04635aba323ab758577bb36afbacf1f665831e851b30eb7295
+      - uses: luisdza/recheck-ignores@5372d583df72ddacac64266e94fcbdc160cb3c1433101b5e8ed3c75d49d6ff3a
         with:
           open-issues: 'false'
   sync:
@@ -34,6 +34,6 @@ jobs:
       security-events: read
       issues: write
     steps:
-      - uses: luisdza/recheck-ignores@0e357aa8992a2e04635aba323ab758577bb36afbacf1f665831e851b30eb7295
+      - uses: luisdza/recheck-ignores@5372d583df72ddacac64266e94fcbdc160cb3c1433101b5e8ed3c75d49d6ff3a
         with:
           open-issues: 'true'
