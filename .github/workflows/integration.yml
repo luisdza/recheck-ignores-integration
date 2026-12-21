@@ -1,0 +1,39 @@
+name: External integration
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      sync-issues:
+        description: Enable review issue sync
+        type: boolean
+        default: false
+permissions: {}
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read
+      vulnerability-alerts: read
+      security-events: read
+    steps:
+      - uses: luisdza/recheck-ignores@1f09789ef1ec8fc4ad7d5a0ff2ee418a816462c0e7bbe4199398f50da1f15379
+        with:
+          open-issues: 'false'
+  sync:
+    if: ${{ inputs.sync-issues }}
+    needs: report
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read
+      vulnerability-alerts: read
+      security-events: read
+      issues: write
+    steps:
+      - uses: luisdza/recheck-ignores@1f09789ef1ec8fc4ad7d5a0ff2ee418a816462c0e7bbe4199398f50da1f15379
+        with:
+          open-issues: 'true'
