@@ -1,9 +1,17 @@
 name: External integration
+# Runs recheck-ignores from any commit, tag or branch against this fixture, so a release can be
+# tested here before it is tagged, and main is tested every day.
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: "41 6 * * *"   # daily, against main; off the hour: GitHub delays busy-hour runs
   workflow_dispatch:
     inputs:
+      ref:
+        description: recheck-ignores commit, tag or branch to test
+        type: string
+        default: main
       sync-issues:
         description: Enable review issue sync
         type: boolean
@@ -19,7 +27,13 @@ jobs:
       vulnerability-alerts: read
       security-events: read
     steps:
-      - uses: luisdza/recheck-ignores@b9b2b3db1ca161855b58319278facb868eb962762ddbe1c7a57befb457d4b5f8
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          repository: luisdza/recheck-ignores
+          ref: ${{ inputs.ref || 'main' }}
+          path: recheck-ignores
+          persist-credentials: false
+      - uses: ./recheck-ignores
         with:
           open-issues: 'false'
   sync:
@@ -34,6 +48,12 @@ jobs:
       security-events: read
       issues: write
     steps:
-      - uses: luisdza/recheck-ignores@b9b2b3db1ca161855b58319278facb868eb962762ddbe1c7a57befb457d4b5f8
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          repository: luisdza/recheck-ignores
+          ref: ${{ inputs.ref || 'main' }}
+          path: recheck-ignores
+          persist-credentials: false
+      - uses: ./recheck-ignores
         with:
           open-issues: 'true'
